@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.raw
+*.jpg
+*.png
+*.mp4
+*.log
