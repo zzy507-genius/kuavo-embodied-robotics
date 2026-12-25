@@ -173,3 +173,107 @@ Kuavo-embodied-robotics/
 ---
 
 *This project is under continuous development. All completed modules will be documented with source code, experiments, and reproducible results.*
+# Kuavo Embodied Robotics - Luban 2
+
+**基于 RGB-D 视觉感知与 ROS 的人形机器人自主避障项目**
+
+## 1. Project Overview
+
+本项目基于 Leju Kuavo Luban 2 人形机器人，研究机器人视觉感知、三维环境理解、障碍物检测与自主运动控制。
+
+项目以 Orbbec Gemini 335 RGB-D 相机为主要视觉传感器，结合 IMU 和 ROS1 Noetic，逐步构建机器人视觉避障系统。
+
+## 2. Hardware & Software
+
+| Category | Configuration |
+|---|---|
+| Robot | Leju Kuavo Luban 2 |
+| RGB-D Camera | Orbbec Gemini 335 |
+| Operating System | Ubuntu 20.04 |
+| ROS | ROS1 Noetic |
+| Programming | Python, C++ |
+| Vision | OpenCV, NumPy |
+| Point Cloud | Open3D |
+| Sensor Fusion | RGB-D + IMU |
+
+## 3. Main Modules
+
+### Camera and Image Processing
+- RGB and depth stream acquisition
+- Image preprocessing
+- Depth image analysis
+
+### 3D Perception
+- Depth-to-point-cloud conversion
+- Camera-to-robot coordinate transformation
+- Obstacle distance estimation
+- Front and side obstacle detection
+- Multi-frame obstacle stability analysis
+
+### Sensor Fusion
+- ROS IMU data acquisition
+- Quaternion convention verification
+- Dynamic attitude estimation experiments
+- Ground compensation experiments
+
+### Robot Motion Control
+- ROS motion control integration
+- Time-limited walking
+- Vision-triggered emergency stopping
+- Motion safety guard
+
+## 4. Real Robot Experiments
+
+Two obstacle detection distance configurations are retained for comparison:
+
+- 1.40 m: retained real-robot experiment baseline.
+- 1.30 m: comparative experiment configuration.
+
+The system has demonstrated obstacle-triggered stopping and time-limit stopping on the real robot.
+
+The complete navigation stop-and-resume loop is still under development.
+
+## 5. Repository Structure
+
+```text
+.
+├── camera/
+├── image_processing/
+├── depth_processing/
+├── robot_vision/
+├── demos/
+│   ├── 1.40m/
+│   └── 1.30m/
+├── docs/
+│   ├── 实机实验与故障复盘.docx
+│   ├── EXPERIMENTS.md
+│   └── TROUBLESHOOTING.md
+└── README.md
+```
+
+## 6. Engineering Challenges
+
+The project includes practical debugging and experiments involving:
+
+- RGB-D sensor integration
+- 3D coordinate transformation
+- Point cloud false-positive filtering
+- IMU quaternion conventions
+- Dynamic robot attitude compensation
+- ROS motion control integration
+- Coverage instability
+- Obstacle detection threshold tuning
+
+## 7. Future Development
+
+1. Integrate visual obstacle avoidance with ROS navigation.
+2. Implement obstacle-triggered navigation stop and resume.
+3. Develop dynamic obstacle perception and prediction.
+4. Explore JEPA-based world models.
+5. Extend the system toward semantic understanding and object grasping.
+
+## 8. Project Status
+
+This is an ongoing real-robot engineering and research project.
+
+Experimental results are documented separately. Configurations and demonstrations should be considered experimental until their corresponding validation is complete.
